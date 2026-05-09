@@ -1,5 +1,5 @@
 pytest==8.3.4
-pytest-html==4.1.1
+pytest-html==4.1.1  # For HTML test reports
 playwright==1.49.1
 requests==2.32.3
 python-dotenv==1.0.1

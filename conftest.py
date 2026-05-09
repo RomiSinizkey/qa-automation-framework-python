@@ -37,3 +37,27 @@ def page(browser):
     page = context.new_page()
     yield page
     context.close()
+
+
+# Take screenshot on UI test failure
+import datetime
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    # Execute all other hooks to obtain the report object
+    outcome = yield
+    rep = outcome.get_result()
+    # Only take screenshot for UI tests on failure
+    if rep.when == "call" and rep.failed and "page" in item.fixturenames:
+        page = item.funcargs.get("page")
+        screenshots_dir = os.path.join(os.path.dirname(__file__), "screenshots")
+        os.makedirs(screenshots_dir, exist_ok=True)
+        # Use test name and timestamp for filename
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        filename = f"{item.name}_{timestamp}.png"
+        filepath = os.path.join(screenshots_dir, filename)
+        try:
+            page.screenshot(path=filepath, full_page=True)
+            rep.extra = getattr(rep, "extra", [])
+            rep.extra.append({"name": "screenshot", "path": filepath})
+        except Exception:
+            pass  # Don't let screenshot errors break the test run

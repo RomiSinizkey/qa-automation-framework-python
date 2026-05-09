@@ -11,6 +11,10 @@ class LoginPage(BasePage):
     LOGIN_BUTTON = "#login-button"
     ERROR_MESSAGE = "[data-test='error']"
 
+    def assert_login_button_visible(self) -> None:
+        # Used to verify logout returns to login page
+        expect(self.page.locator(self.LOGIN_BUTTON)).to_be_visible()
+
     def login(self, username: str, password: str) -> None:
         # A single business action hides low-level selectors from the test.
         self.page.fill(self.USERNAME_INPUT, username)

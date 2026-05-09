@@ -80,6 +80,43 @@ Run only UI tests:
 pytest -m ui
 ```
 
+## How to Generate HTML Report
+
+Run tests and generate a self-contained HTML report:
+
+```bash
+pytest --html=reports/report.html --self-contained-html
+```
+
+The report will be saved in the `reports/` folder. Open `report.html` in your browser to view results, including screenshots for failed UI tests.
+
+## Main Features
+
+- API and UI test automation in Python
+- Page Object Model for UI tests
+- Screenshots on UI test failure (saved in `screenshots/`)
+- HTML reporting with pytest-html
+- Explicit waits (no sleeps) for UI stability
+- Clean, beginner-friendly code and comments
+- Easy configuration for local and CI runs
+
+## Page Object Model (POM) Explained
+
+The Page Object Model is a design pattern that helps keep UI tests clean and maintainable. Each web page is represented by a class (in `pages/`), which contains methods for interacting with that page. This hides selectors and UI logic from the test code, making tests easier to read and update.
+
+Example:
+
+```python
+class LoginPage(BasePage):
+	def login(self, username, password):
+		self.page.fill("#user-name", username)
+		self.page.fill("#password", password)
+		self.page.click("#login-button")
+```
+
+Test code can then call `login_page.login(...)` without worrying about selectors.
+```
+
 Run tests with browser visible:
 
 ```bash
